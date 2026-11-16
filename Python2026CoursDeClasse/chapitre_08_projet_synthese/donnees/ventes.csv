@@ -1,0 +1,25 @@
+date,produit,categorie,quantite,prix_unitaire,ville
+2026-01-05,Cahier,Papeterie,10,500,Lomé
+2026-01-05,Stylo,Papeterie,25,150,Lomé
+2026-01-08,Sac à dos,Bagagerie,2,7500,Accra
+2026-01-12,Roman,Livres,4,3000,Lomé
+2026-01-15,Cahier,Papeterie,6,500,Kara
+2026-01-19,Atlas,Livres,1,9000,Accra
+2026-01-22,Règle,Papeterie,abc,300,Lomé
+2026-01-27,Trousse,Bagagerie,5,1500,Kara
+2026-02-02,Stylo,Papeterie,40,150,Accra
+2026-02-03,Roman,Livres,2,3000,Kara
+2026-02-09,,Papeterie,3,500,Lomé
+2026-02-11,Cahier,Papeterie,12,500,Accra
+2026-02-16,Sac à dos,Bagagerie,1,7500,Lomé
+2026-02-20,Atlas,Livres,2,9000,Lomé
+2026-02-24,Règle,Papeterie,8,300,Kara
+2026-03-02,Trousse,Bagagerie,3,1500,Lomé
+2026-03-05,Stylo,Papeterie,15,-150,Kara
+2026-03-09,Roman,Livres,6,3000,Accra
+2026-03-12,Cahier,Papeterie,20,500,Lomé
+2026-03-17,Sac à dos,Bagagerie,3,7500,Kara
+2026-03-20,Stylo,Papeterie,30,150,Lomé
+2026-03-24,Atlas,Livres,0,9000,Kara
+2026-03-27,Règle,Papeterie,10,300,Accra
+2026-03-30,Trousse,Bagagerie,4,1500,Accra

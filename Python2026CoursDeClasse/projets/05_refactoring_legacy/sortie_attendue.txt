@@ -1,0 +1,47 @@
+========================================
+RAPPORT DE NOTES
+========================================
+Lignes valides : 18
+Lignes rejetees : 3
+  - ligne 7 : note invalide (abc)
+  - ligne 14 : note hors bareme (25)
+  - ligne 19 : nom manquant
+
+MOYENNES PAR ETUDIANT
+----------------------------------------
+Eli : 19.33 (Tres bien)
+Carla : 17.0 (Tres bien)
+Alice : 14.33 (Bien)
+Béa : 12.25 (Assez bien)
+David : 9.6 (Ajourne)
+Bob : 9.2 (Ajourne)
+Cid : 6.83 (Ajourne)
+
+STATISTIQUES PAR MATIERE
+----------------------------------------
+Anglais : moyenne 13.4, min 9.0, max 18.0 (Eli)
+Maths : moyenne 12.43, min 6.0, max 20.0 (Eli)
+Python : moyenne 13.33, min 7.0, max 19.0 (Eli)
+
+REPARTITION DES MENTIONS
+----------------------------------------
+Tres bien : 2
+Bien : 1
+Assez bien : 1
+Passable : 0
+Ajourne : 3
+
+DECISION DU JURY
+----------------------------------------
+Admis (4) : Eli, Carla, Alice, Béa
+Ajournes (3) : David, Bob, Cid
+Moyenne de la classe : 12.65
+Taux de reussite : 57.1 %
+
+MAJOR DE PROMOTION
+----------------------------------------
+Eli avec 19.33 (Tres bien)
+  Maths : 20.0 (coef 3)
+  Python : 19.0 (coef 2)
+  Anglais : 18.0 (coef 1)
+========================================

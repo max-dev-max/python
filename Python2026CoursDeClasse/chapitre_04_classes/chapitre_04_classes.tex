@@ -1,0 +1,236 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, decorations.pathreplacing}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{microtype}
+
+% =============================================================================
+% Theme custom Metropolis-like (sans dependance externe)
+% Palette viridis sobre
+% =============================================================================
+\useoutertheme{infolines}
+\useinnertheme{circles}
+
+\definecolor{accent}{HTML}{21918c}
+\definecolor{primary}{HTML}{23373b}
+\definecolor{accentLight}{HTML}{55c4a5}
+\definecolor{accentSoft}{HTML}{eef6f4}
+\definecolor{textGray}{HTML}{4a4a4a}
+\definecolor{ruleGray}{HTML}{cccccc}
+
+\setbeamercolor{normal text}{fg=primary}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=accent}
+
+\setbeamercolor{frametitle}{fg=primary,bg=accentSoft}
+\setbeamercolor{title}{fg=primary}
+\setbeamercolor{subtitle}{fg=accent}
+\setbeamercolor{author}{fg=textGray}
+\setbeamercolor{date}{fg=textGray}
+\setbeamercolor{institute}{fg=textGray}
+
+\setbeamercolor{block title}{fg=white,bg=accent}
+\setbeamercolor{block body}{bg=accentSoft,fg=primary}
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamercolor{itemize subitem}{fg=accentLight}
+\setbeamercolor{section in toc}{fg=primary}
+\setbeamercolor{subsection in toc}{fg=textGray}
+
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{title}{series=\bfseries,size=\LARGE}
+\setbeamerfont{subtitle}{size=\normalsize,shape=\itshape}
+\setbeamerfont{section in toc}{series=\bfseries}
+
+% Frame title : fond clair, regle accent dessous
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.6em,dp=1.2ex,leftskip=1em]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle%
+  \end{beamercolorbox}%
+  \vspace{-0.4em}%
+  {\color{accent}\rule{\paperwidth}{1.5pt}}%
+}
+
+% Page de titre simple
+\setbeamertemplate{title page}{%
+  \vspace*{1.5cm}
+  {\color{accent}\rule{0.85\textwidth}{1.5pt}}\par
+  \vspace{0.6em}
+  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+  \vspace{0.4em}
+  {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
+  \vspace{0.6em}
+  {\color{accent}\rule{0.85\textwidth}{0.6pt}}\par
+  \vfill
+  {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
+  \vspace{0.3em}
+  {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
+  \vspace{1cm}
+}
+
+% Footer : auteur a gauche, date au centre, page a droite
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,leftskip=1em]{date in head/foot}%
+      \color{textGray}\scriptsize \insertshortauthor%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,center]{date in head/foot}%
+      \color{textGray}\scriptsize \insertshortdate%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.2\paperwidth,ht=2.5ex,dp=1ex,rightskip=1em plus 1fil]{date in head/foot}%
+      \color{textGray}\scriptsize \insertframenumber{} / \inserttotalframenumber%
+    \end{beamercolorbox}}%
+}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{section in toc}[circle]
+\setbeamertemplate{subsection in toc}[square]
+
+% Section divider : grosse barre + titre centre
+\AtBeginSection[]{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\color{accent}\rule{0.85\textwidth}{1.5pt}}\\[0.6em]
+      {\usebeamerfont{title}\usebeamercolor[fg]{title}\bfseries\insertsection}\\[0.6em]
+      {\color{accent}\rule{0.85\textwidth}{0.6pt}}
+    \end{center}
+    \vfill
+  \end{frame}}
+
+% Listings code Python
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{accent}\bfseries,
+  commentstyle=\color{textGray}\itshape,
+  stringstyle=\color{accentLight},
+  showstringspaces=false,
+  language=Python,
+  breaklines=true,
+  frame=leftline,
+  framerule=2pt,
+  rulecolor=\color{accent},
+  xleftmargin=1em,
+}
+
+% Encarts pedagogiques (sans icones unicode pour compat LaTeX)
+\newenvironment{intuition}{%
+  \setbeamercolor{block title}{fg=white,bg=accent}
+  \setbeamercolor{block body}{bg=accentSoft}
+  \begin{block}{Intuition}
+}{\end{block}}
+
+\newenvironment{piege}{%
+  \setbeamercolor{block title}{fg=white,bg=red!75!black}
+  \setbeamercolor{block body}{bg=red!8}
+  \begin{block}{Attention}
+}{\end{block}}
+
+\newenvironment{aretenir}{%
+  \setbeamercolor{block title}{fg=white,bg=primary}
+  \setbeamercolor{block body}{bg=primary!8}
+  \begin{block}{À retenir}
+}{\end{block}}
+
+\title{Les classes}
+\subtitle{Réunir les données et les actions}
+\author{TCHAYE-KONDI Jude, Ph.D.}
+\date{Dernière mise à jour : 2026-11-06}
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Plan}
+  \tableofcontents
+\end{frame}
+
+\section{Tes premières classes}
+
+\begin{frame}[fragile]{Le vocabulaire}
+
+\begin{tabular}{lll}
+\toprule
+\textbf{Mot} & \textbf{Ce que c'est} & \textbf{Exemple} \\
+\midrule
+Classe & Le plan, le modèle & \texttt{Compte} \\
+Objet & Une chose construite d'après ce plan & Le compte d'Alice \\
+Attribut & Une donnée de l'objet & \texttt{solde} \\
+Méthode & Une fonction de l'objet & \texttt{crediter()} \\
+\bottomrule
+\end{tabular}
+
+\end{frame}
+
+\begin{frame}[fragile]{La classe est le plan, l'objet est la maison}
+
+\vspace{-0.6em}
+\begin{center}
+  \includegraphics[width=\textwidth,height=5.75cm,keepaspectratio]{../figures/ch04_classe_instances.png}
+\end{center}
+\vspace{-0.9em}
+{\small\textcolor{accent}{\textbf{L'idée}} : et self, c'est la maison concernée.\par}
+
+\end{frame}
+
+\begin{frame}[fragile]{Les trois réflexes}
+\begin{itemize}
+    \item \texttt{\_\_init\_\_} remplit l'objet à sa création
+    \item \texttt{self.solde = solde} range la valeur \textbf{dans l'objet}
+    \item \texttt{\_\_str\_\_} renvoie le texte que \texttt{print} affiche
+  \end{itemize}
+\end{frame}
+
+\section{Des objets qui travaillent ensemble}
+
+\begin{frame}[fragile]{« Est un » ou « a un » ?}
+
+\vspace{-0.6em}
+\begin{center}
+  \includegraphics[width=\textwidth,height=5.75cm,keepaspectratio]{../figures/ch04_composition_vs_heritage.png}
+\end{center}
+\vspace{-0.9em}
+{\small\textcolor{accent}{\textbf{L'idée}} : si la phrase sonne faux avec « est un », il faut de la composition.\par}
+
+\end{frame}
+
+\begin{frame}[fragile]{Quand utiliser une classe ?}
+
+\begin{tabular}{ll}
+\toprule
+\textbf{Situation} & \textbf{Choisis} \\
+\midrule
+Quelques données, sans comportement & Un dictionnaire ou un tuple \\
+Un calcul simple & Une fonction \\
+Des données et leurs actions, plusieurs exemplaires & Une classe \\
+\bottomrule
+\end{tabular}
+
+\end{frame}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\color{accent}\rule{0.85\textwidth}{1.5pt}}\\[0.8em]
+    {\Huge\usebeamercolor[fg]{title}\bfseries Merci.}\\[0.6em]
+    {\color{accent}\rule{0.85\textwidth}{0.6pt}}\\[1em]
+    {\large\color{textGray}Notebooks, exercices et QCM associés à ce chapitre.}
+  \end{center}
+  \vfill
+\end{frame}
+
+\end{document}
