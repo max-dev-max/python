@@ -1,0 +1,31 @@
+# Fichiers Python compilés
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environnements virtuels Python, quel que soit leur emplacement
+**/.venv/
+**/venv/
+**/env/
+**/ENV/
+
+# Jupyter : checkpoints générés, mais pas les notebooks
+.ipynb_checkpoints/
+
+# Outils de tests, couverture et vérification de types
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Fichiers système et éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+
+# Configuration locale contenant des variables d'environnement
+.env
+.env.*
+!.env.example
